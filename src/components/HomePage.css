@@ -1,43 +1,59 @@
 .help-homepage {
-  color: #222;
+  width: 100%;
 }
 
-.help-homepage .help-homepage__title {
-  margin: 0 0 14px;
-  font-size: 56px;
-  font-weight: 700;
-  line-height: 1.05;
+.help-homepage__title {
+  margin: 0 0 1rem;
+  color: #333;
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.15;
 }
 
-.help-homepage .help-homepage__top-links {
-  padding-top: 4px;
+.help-homepage__top-links {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 0.45rem;
+  white-space: nowrap;
 }
 
-@media (max-width: 1600px) {
-  .help-homepage .help-homepage__title {
-    font-size: 42px;
+.doc-search-bar-background {
+  background: #f5f5f5;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Make search bar align better inside the gray background */
+.doc-search-bar-background form,
+.doc-search-bar-background .search-bar,
+.doc-search-bar-background .input-group {
+  margin: 0;
+}
+
+/* Tablet/mobile */
+@media (max-width: 767px) {
+  .help-homepage__title {
+    font-size: 2.2rem;
   }
-}
 
-@media (max-width: 1200px) {
-  .help-homepage .help-homepage__title {
-    font-size: 36px;
-  }
-}
-
-@media (max-width: 991px) {
-  .help-homepage .help-homepage__title {
-    font-size: 32px;
-    margin-bottom: 10px;
-  }
-
-  .help-homepage .help-homepage__top-links {
+  .help-homepage__top-links {
+    justify-content: flex-start;
     padding-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  .doc-search-bar-background {
+    padding: 0.75rem;
   }
 }
 
 @media (max-width: 575px) {
-  .help-homepage .help-homepage__title {
-    font-size: 30px;
+  .help-homepage__title {
+    font-size: 1.9rem;
+  }
+
+  .help-homepage__top-links {
+    white-space: normal;
   }
 }

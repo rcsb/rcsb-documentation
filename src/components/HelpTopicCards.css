@@ -2,22 +2,23 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
   background: #f0f1f3;
   border: 1px solid #d6d9de;
   border-radius: 6px;
-  padding: 12px 14px;
-  min-height: 142px;
+  padding: 18px 18px;
+  min-height: 260px;
 }
 
 .help-topic-card__text {
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .help-topic-card__text h3 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: #242529;
-  font-size: 23px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.12;
 }
@@ -25,8 +26,8 @@
 .help-topic-card__text p {
   margin: 0;
   color: #242529;
-  font-size: 16px;
-  line-height: 1.22;
+  font-size: 22px;
+  line-height: 1.28;
 }
 
 .help-topic-card__text a {
@@ -40,16 +41,57 @@
 }
 
 .help-topic-card__icon {
-  width: 76px;
-  height: 76px;
+  width: 86px;
+  height: 86px;
   object-fit: contain;
   flex: 0 0 auto;
   align-self: center;
 }
 
+/* Medium desktop / smaller Sierra content column */
 @media (max-width: 1400px) {
   .help-topic-card {
-    min-height: 138px;
+    min-height: 240px;
+    padding: 16px;
+  }
+
+  .help-topic-card__text h3 {
+    font-size: 25px;
+  }
+
+  .help-topic-card__text p {
+    font-size: 20px;
+  }
+
+  .help-topic-card__icon {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .help-topic-card {
+    min-height: 220px;
+  }
+
+  .help-topic-card__text h3 {
+    font-size: 23px;
+  }
+
+  .help-topic-card__text p {
+    font-size: 18px;
+  }
+
+  .help-topic-card__icon {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Tablet: 2-column layout */
+@media (max-width: 991px) {
+  .help-topic-card {
+    min-height: 190px;
   }
 
   .help-topic-card__text h3 {
@@ -57,27 +99,21 @@
   }
 
   .help-topic-card__text p {
-    font-size: 15px;
+    font-size: 16px;
   }
 }
 
-@media (max-width: 1200px) {
-  .help-topic-card {
-    min-height: 132px;
-  }
-
-  .help-topic-card__text h3 {
-    font-size: 20px;
-  }
-
-  .help-topic-card__text p {
-    font-size: 15px;
-  }
-}
-
-@media (max-width: 991px) {
+/* Mobile: avoid squeezed text/icon */
+@media (max-width: 575px) {
   .help-topic-card {
     min-height: auto;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .help-topic-card__icon {
+    width: 60px;
+    height: 60px;
   }
 
   .help-topic-card__text h3 {
@@ -86,24 +122,5 @@
 
   .help-topic-card__text p {
     font-size: 15px;
-  }
-}
-
-@media (max-width: 575px) {
-  .help-topic-card {
-    padding: 12px;
-  }
-
-  .help-topic-card__icon {
-    width: 64px;
-    height: 64px;
-  }
-
-  .help-topic-card__text h3 {
-    font-size: 18px;
-  }
-
-  .help-topic-card__text p {
-    font-size: 14px;
   }
 }
