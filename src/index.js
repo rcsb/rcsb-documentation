@@ -12,7 +12,7 @@ const NotFound = () => (
 
 const AppContent = () => {
   return (
-    <main className="doc-container mt-4">
+    <main>
       <Routes>
         {routes.map((route, index) => (
           <Route
