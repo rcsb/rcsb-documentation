@@ -151,7 +151,7 @@ const HelpTopicCards = () => {
         <div key={card.title} className="col-lg-4 col-md-6 col-sm-12 d-flex">
           <article className="help-topic-card w-100">
             <div className="help-topic-card__text">
-              <h3>{card.title}</h3>
+              <h5>{card.title}</h5>
               <p>{card.content}</p>
             </div>
             <img
