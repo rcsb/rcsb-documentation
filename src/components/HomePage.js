@@ -9,7 +9,7 @@ const HomePage = ({ basename }) => {
     <div className="help-homepage">
       <div className="row">
         <div className="col-lg-9 col-md-9 col-sm-12">
-          <h1 className="help-homepage__title">RCSB PDB Help</h1>
+          {/* <h1 className="help-homepage__title">RCSB PDB Help</h1> */}
         </div>
         <div className="col-lg-3 col-md-3 col-sm-12 help-homepage__top-links">
           <HelpMenu basename={basename} />
