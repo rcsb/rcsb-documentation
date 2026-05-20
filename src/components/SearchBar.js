@@ -4,6 +4,25 @@ import './SearchBar.css'; // Custom styles
 
 const SUGGEST_URL_DOCUMENTS = '/docs-api/query_suggestion?query=';
 
+const normalizeBaseRoute = (route) => {
+    const value = (route || '').trim();
+    if (!value) return '';
+    const withLeadingSlash = value.startsWith('/') ? value : `/${value}`;
+    const normalized = withLeadingSlash.replace(/\/+$/, '');
+    return normalized || '/';
+};
+
+const buildSearchPath = (query) => {
+    const encodedQuery = encodeURIComponent(query.trim());
+    const homepageBaseRoute = normalizeBaseRoute(
+        window.__DOCUMENTATION_HOMEPAGE_BASEROUTE__ ||
+        window.__DOCUMENTATION_SEARCH_BASEROUTE__ ||
+        window.__DOCUMENTATION_BASEROUTE__ ||
+        ''
+    );
+    return homepageBaseRoute ? `${homepageBaseRoute}/${encodedQuery}` : `/${encodedQuery}`;
+};
+
 const SearchBar = () => {
     const [value, setValue] = useState('');
     const [menuItems, setMenuItems] = useState([]);
@@ -44,8 +63,24 @@ const SearchBar = () => {
     };
 
     const handleSearch = useCallback((query) => {
+        const trimmedQuery = (query || '').trim();
+        if (!trimmedQuery) return;
         setMenuOpen(false);
-        navigate(`/${encodeURIComponent(query)}`);
+        const targetPath = buildSearchPath(trimmedQuery);
+        const currentBaseRoute = normalizeBaseRoute(window.__DOCUMENTATION_BASEROUTE__ || '');
+        const homepageBaseRoute = normalizeBaseRoute(
+            window.__DOCUMENTATION_HOMEPAGE_BASEROUTE__ ||
+            window.__DOCUMENTATION_SEARCH_BASEROUTE__ ||
+            window.__DOCUMENTATION_BASEROUTE__ ||
+            ''
+        );
+
+        if (currentBaseRoute === homepageBaseRoute) {
+            navigate(`/${encodeURIComponent(trimmedQuery)}`);
+            return;
+        }
+
+        window.location.assign(targetPath);
     }, [navigate]);
 
     const handleMenuSelect = (item) => {
@@ -108,7 +143,15 @@ const SearchBar = () => {
                 <ul className="dropdown-menu">
                     {menuItems.map((item, i) => (
                         <li key={item} className={i === menuIndex ? 'active' : ''}>
-                            <a href="" onClick={() => handleMenuSelect(item)} dangerouslySetInnerHTML={{ __html: item }} className='dropdown-item' />
+                            <a
+                                href="#"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleMenuSelect(item);
+                                }}
+                                dangerouslySetInnerHTML={{ __html: item }}
+                                className='dropdown-item'
+                            />
                         </li>
                     ))}
                 </ul>
