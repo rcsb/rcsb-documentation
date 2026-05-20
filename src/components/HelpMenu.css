@@ -19,6 +19,14 @@
   text-decoration: underline;
 }
 
+.small-menu a.small-menu__link-disabled,
+.small-menu a.small-menu__link-disabled:hover,
+.small-menu a.small-menu__link-disabled:focus {
+  opacity: 0.5;
+  pointer-events: none;
+  text-decoration: none;
+}
+
 @media (max-width: 991px) {
   .small-menu {
     text-align: left;
