@@ -12,14 +12,15 @@ const normalizeBaseRoute = (route) => {
     return normalized || '/';
 };
 
+const getHomepageBaseRoute = () => normalizeBaseRoute(
+    window.__DOCUMENTATION_HOMEPAGE_BASEROUTE__ ||
+    window.__DOCUMENTATION_BASEROUTE__ ||
+    ''
+);
+
 const buildSearchPath = (query) => {
     const encodedQuery = encodeURIComponent(query.trim());
-    const homepageBaseRoute = normalizeBaseRoute(
-        window.__DOCUMENTATION_HOMEPAGE_BASEROUTE__ ||
-        window.__DOCUMENTATION_SEARCH_BASEROUTE__ ||
-        window.__DOCUMENTATION_BASEROUTE__ ||
-        ''
-    );
+    const homepageBaseRoute = getHomepageBaseRoute();
     return homepageBaseRoute ? `${homepageBaseRoute}/${encodedQuery}` : `/${encodedQuery}`;
 };
 
@@ -68,12 +69,7 @@ const SearchBar = () => {
         setMenuOpen(false);
         const targetPath = buildSearchPath(trimmedQuery);
         const currentBaseRoute = normalizeBaseRoute(window.__DOCUMENTATION_BASEROUTE__ || '');
-        const homepageBaseRoute = normalizeBaseRoute(
-            window.__DOCUMENTATION_HOMEPAGE_BASEROUTE__ ||
-            window.__DOCUMENTATION_SEARCH_BASEROUTE__ ||
-            window.__DOCUMENTATION_BASEROUTE__ ||
-            ''
-        );
+        const homepageBaseRoute = getHomepageBaseRoute();
 
         if (currentBaseRoute === homepageBaseRoute) {
             navigate(`/${encodeURIComponent(trimmedQuery)}`);
