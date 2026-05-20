@@ -18,11 +18,6 @@
   white-space: nowrap;
 }
 
-.doc-search-bar-background {
-  padding: 0.75rem 1rem;
-  margin-bottom: 1.5rem;
-}
-
 /* Make search bar align better inside the gray background */
 .doc-search-bar-background form,
 .doc-search-bar-background .search-bar,
@@ -40,10 +35,6 @@
     justify-content: flex-start;
     padding-top: 0;
     margin-bottom: 1rem;
-  }
-
-  .doc-search-bar-background {
-    padding: 0.75rem;
   }
 }
 

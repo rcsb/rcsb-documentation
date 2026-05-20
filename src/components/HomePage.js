@@ -14,7 +14,7 @@ const HomePage = ({ basename }) => {
           <HelpMenu basename={basename} />
         </div>
       </div>
-      <div className="row mb-4">
+      <div className="row">
         <div className="col-lg-8">
           <div className="doc-search-bar-background">
             <SearchBar />

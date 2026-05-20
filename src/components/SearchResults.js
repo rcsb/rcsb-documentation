@@ -203,7 +203,7 @@ const SearchResults = ({ basename }) => {
             </div>
 
             <div className="row">
-                <div className="col-lg-12">
+                <div className="col-lg-8">
                     <div className="doc-search-bar-background">
                         <SearchBar />
                     </div>
