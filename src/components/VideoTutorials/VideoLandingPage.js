@@ -73,13 +73,13 @@ const VideoLandingPage = ({ basename }) => {
   }, [location]);
 
   return (
-    <div className="container my-4 video-landing-page" style={{ paddingLeft: '0px', paddingRight: '0px' }}>
+    <div className="video-landing-page help-homepage">
       {/* Title and HelpMenu Section */}
       <div className="row mb-4 align-items-center video-tutorials-header">
         <div className="col-lg-9 col-md-9 col-sm-12">
-          <h1 className="text-left">Video Tutorials</h1>
+          <h1 className="help-homepage__title">Video Tutorials</h1>
         </div>
-        <div className="col-lg-3 col-md-3 col-sm-12">
+        <div className="col-lg-3 col-md-3 col-sm-12 help-homepage__top-links">
           <HelpMenu basename={basename} />
         </div>
       </div>
