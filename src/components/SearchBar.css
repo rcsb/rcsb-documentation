@@ -25,6 +25,12 @@
   border-bottom-right-radius: 0;
 }
 
+.doc-search-bar .form-control:focus {
+  border-color: #dee2e6;
+  box-shadow: none;
+  outline: none;
+}
+
 .doc-search-bar .form-control::placeholder {
   font-style: italic;
 }
