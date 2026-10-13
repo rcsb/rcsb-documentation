@@ -1,9 +1,3 @@
-// Check if fetch is available; otherwise, use node-fetch
-if (typeof fetch === 'undefined') {
-    global.fetch = require('node-fetch');
-}
-
-// Use native fetch in the browser environment
 let CONTENT_URL = process.env.RCSB_DOCS_CONTENT_URL;
 const GROUP = 'group';
 const ITEM = 'item';
@@ -77,7 +71,7 @@ async function initializeIndex(req) {
 async function processItem(req, res) {
     const env = getEnv(req);
     await initializeIndex(req);
-    getItem(req, res, env);
+    return getItem(req, res, env);
 }
 
 // Get environment from the request
