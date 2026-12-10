@@ -116,7 +116,7 @@ async function getItem(req, res, env) {
                 if (reqUrl === '/docs/search-and-browse/advanced-search/attribute-details') {
                     setAttributeDetails(req, item);
                 } else {
-                    const imgPath = getImagePath(env, item, _id);
+                    const imgPath = getImagePath(_id);
                     item.html = item.html.replace(/<IMG_PATH>/g, imgPath).replace(/https:\/\/www.rcsb.org/g, '');
                     item.lastUpdatedStr = new Date(item.lastUpdated).toLocaleDateString('en-US');    
                 }
@@ -137,15 +137,9 @@ async function getItem(req, res, env) {
     }
 }
 
-// Get image path based on environment and item properties
-function getImagePath(env, item, _id) {
-    if (env === 'production') {
-        return item.useEast
-            ? `https://cdn.rcsb.org/rcsb-pdb/content-east/${_id}/`
-            : `https://cdn.rcsb.org/rcsb-pdb/content/${_id}/`;
-    } else {
-        return `https://cms.rcsb.org/file-uploads/content/${_id}/`;
-    }
+// Get image path for an item: images are always served from the CDN
+function getImagePath(_id) {
+    return `https://cdn.rcsb.org/rcsb-pdb/content/${_id}/`;
 }
 
 // Get the first item href under a given group or the first item in the index if group_id is undefined
